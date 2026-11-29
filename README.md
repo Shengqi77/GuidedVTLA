@@ -9,7 +9,7 @@
   &nbsp; · &nbsp;
   <a href="https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC"><strong>📦 Training Data</strong></a>
   &nbsp; · &nbsp;
-  <strong>Checkpoints</strong> &nbsp;<a href="https://huggingface.co/XSQ77/GuidedVTLA-UniVTAC-CKPT">&#129303; Hugging Face</a> &nbsp;/&nbsp; <a href="https://www.modelscope.cn/models/SHENGQIXU/GuidedVTLA-UNIVTAC-CKPT"><img src="assets/figures/modelscope.svg" width="16" height="16" alt=""> ModelScope</a>
+  <a href="#checkpoints"><strong>💾 Checkpoints</strong></a>
 </p>
 
 <p align="center">
@@ -92,8 +92,11 @@ CUDA_VISIBLE_DEVICES=0,1,2,3 python scripts/train.py \
 Checkpoints are saved under `checkpoints/guidedvtla_<task>/<run-name>/`. Add `--resume` to continue an existing run.
 
 <a id="evaluation"></a>
+<a id="checkpoints"></a>
 
 ## 🦾 UniVTAC Evaluation
+
+Download your task checkpoint from [Hugging Face](https://huggingface.co/XSQ77/GuidedVTLA-UniVTAC-CKPT) or [ModelScope](https://www.modelscope.cn/models/SHENGQIXU/GuidedVTLA-UNIVTAC-CKPT).
 
 ### Step I · Start the policy server
 
