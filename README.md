@@ -7,9 +7,9 @@
   &nbsp; · &nbsp;
   <a href="https://shengqi77.github.io/GuidedVTLA-Web/">&#127757; Project Page</a>
   &nbsp; · &nbsp;
-  <a href="#data-preparation">&#128230; Training Data</a>
+  <a href="https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC">&#128230; Training Data</a>
   &nbsp; · &nbsp;
-  <a href="#checkpoints">&#128190; Checkpoints</a>
+  <a href="https://huggingface.co/XSQ77/GuidedVTLA-UniVTAC-CKPT">&#128190; Checkpoints</a>
 </h3>
 
 <h3 align="center">
