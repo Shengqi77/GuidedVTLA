@@ -54,7 +54,7 @@ source .venv/bin/activate
 
 ## 📝 Data Preparation
 
-Download `archives/lift_can.tar.gz` from [🤗 Hugging Face](https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC/tree/main/archives) or [ModelScope](https://www.modelscope.cn/datasets/SHENGQIXU/GuidedVTLA-UniVTAC). The archive includes the prepared tactile features.
+Download `archives/lift_can.tar.gz` from [🤗 Hugging Face](https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC/tree/main/archives) or <a href="https://www.modelscope.cn/datasets/SHENGQIXU/GuidedVTLA-UniVTAC"><img src="assets/figures/modelscope.svg" alt="" width="16" height="16"> ModelScope</a>. The archive includes the prepared tactile features.
 
 From the GuidedVTLA repository, run:
 
@@ -98,7 +98,7 @@ Checkpoints are saved under `checkpoints/guidedvtla_<task>/<run-name>/`. Add `--
 
 ### Step I · Download the task checkpoint
 
-Choose [Hugging Face](https://huggingface.co/XSQ77/GuidedVTLA-UniVTAC-CKPT) or [ModelScope](https://www.modelscope.cn/models/SHENGQIXU/GuidedVTLA-UNIVTAC-CKPT). For Lift Can, download the whole `lift_can/19999/` folder, including `params/` and `assets/`. With the Hugging Face CLI:
+Choose [🤗 Hugging Face](https://huggingface.co/XSQ77/GuidedVTLA-UniVTAC-CKPT) or <a href="https://www.modelscope.cn/models/SHENGQIXU/GuidedVTLA-UNIVTAC-CKPT"><img src="assets/figures/modelscope.svg" alt="" width="16" height="16"> ModelScope</a>. For Lift Can, download the whole `lift_can/19999/` folder, including `params/` and `assets/`. With the Hugging Face CLI:
 
 ```bash
 hf download XSQ77/GuidedVTLA-UniVTAC-CKPT --include "lift_can/19999/**" --local-dir checkpoints
