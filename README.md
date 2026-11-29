@@ -1,9 +1,6 @@
 <h1 align="center">GuidedVTLA</h1>
 
-<h3 align="center">
-  Where Proactive Tactile Guidance<br>
-  Meets Reactive Tactile Refinement
-</h3>
+<p align="center"><em>Where Proactive Tactile Guidance Meets Reactive Tactile Refinement</em></p>
 
 <p align="center">
   <a href="https://shengqi77.github.io/GuidedVTLA-Web/assets/GuidedVTLA.pdf?v=bd3432e2ba28"><strong>📝 Paper</strong></a>
