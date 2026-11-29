@@ -46,19 +46,20 @@ source .venv/bin/activate
 
 ## 📝 Data Preparation
 
-Prepare the [dataset and tactile sidecars](docs/DATA.md), then generate tactile features:
+Download the training data from [🤗 Hugging Face](https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC) or [ModelScope](https://www.modelscope.cn/datasets/SHENGQIXU/GuidedVTLA-UniVTAC). Extract the task archives into one directory; tactile features are included. See the [data guide](docs/DATA.md) for the format.
+
+Set the extracted data paths:
 
 ```bash
 export HF_LEROBOT_HOME=/path/to/lerobot
-export GUIDED_DATA_ROOT="$PWD/data"
-python scripts/prepare_data.py lift_can
+export GUIDED_DATA_ROOT=/path/to/tactile
 ```
 
 <a id="training"></a>
 
 ## 🔥 Training
 
-The default recipe uses **4 GPUs**, a **batch size of 64**, and **20,000 steps**.
+The default recipe uses **4 GPUs**, a **batch size of 64**, and **20,000 steps**. Initialize training from the `pi05_base` weights; these are not included in the dataset.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0,1,2,3 python scripts/train.py \

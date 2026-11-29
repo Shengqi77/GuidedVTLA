@@ -1,5 +1,7 @@
 # Data preparation
 
+The published task archives include the LeRobot datasets and prepared tactile features. After extraction, set `HF_LEROBOT_HOME` to `lerobot/` and `GUIDED_DATA_ROOT` to `tactile/`; no conversion is needed before training.
+
 The training entry point expects one LeRobot dataset named `univtac_<task>_sim` under `HF_LEROBOT_HOME`. State and action contain seven joint coordinates plus the gripper coordinate (8 dimensions). Preserve the source action convention and image keys used by the included transforms.
 
 ```text
