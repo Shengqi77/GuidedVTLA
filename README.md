@@ -12,7 +12,7 @@
   &nbsp; · &nbsp;
   <a href="docs/DATA.md"><strong>📚 Documentation</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC"><strong>📦 Data</strong></a>
+  <a href="https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC"><strong>📦 Training Data</strong></a>
 </p>
 
 <p align="center">
