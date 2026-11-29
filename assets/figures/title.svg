@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="145" viewBox="0 0 1000 145" role="img" aria-labelledby="title subtitle">
+  <title id="title">GuidedVTLA</title>
+  <desc id="subtitle">Where Proactive Tactile Guidance Meets Reactive Tactile Refinement</desc>
+  <style>
+    text { font-family: system-ui, "Segoe UI", sans-serif; text-anchor: middle; }
+    .name { fill: #a82332; font-size: 72px; font-weight: 750; }
+    .tagline { fill: #24292f; font-size: 29px; font-weight: 500; }
+    @media (prefers-color-scheme: dark) {
+      .name { fill: #ff8d96; }
+      .tagline { fill: #e6edf3; }
+    }
+  </style>
+  <text class="name" x="500" y="78">GuidedVTLA</text>
+  <text class="tagline" x="500" y="126">Where Proactive Tactile Guidance Meets Reactive Tactile Refinement</text>
+</svg>
