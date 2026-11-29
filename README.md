@@ -6,6 +6,8 @@
 </h3>
 
 <p align="center">
+  <a href="https://shengqi77.github.io/GuidedVTLA-Web/assets/GuidedVTLA.pdf?v=bd3432e2ba28"><strong>📝 Paper</strong></a>
+  &nbsp; · &nbsp;
   <a href="https://shengqi77.github.io/GuidedVTLA/"><strong>🌍 Project page</strong></a>
   &nbsp; · &nbsp;
   <a href="docs/DATA.md"><strong>📚 Documentation</strong></a>
