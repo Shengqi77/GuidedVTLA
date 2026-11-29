@@ -12,12 +12,12 @@
   <a href="#checkpoints">&#128190; Checkpoints</a>
 </h3>
 
-<p align="center">
+<h3 align="center">
   <a href="#installation">Installation</a> &nbsp;·&nbsp;
   <a href="#data-preparation">Data Preparation</a> &nbsp;·&nbsp;
   <a href="#training">Training</a> &nbsp;·&nbsp;
   <a href="#evaluation">Evaluation</a>
-</p>
+</h3>
 
 ## Conceptual Overview
 
