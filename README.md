@@ -3,13 +3,10 @@
 </h1>
 
 <p align="center">
-  <a href="https://shengqi77.github.io/GuidedVTLA-Web/assets/GuidedVTLA.pdf?v=bd3432e2ba28"><strong>📝 Paper</strong></a>
-  &nbsp; · &nbsp;
-  <a href="https://shengqi77.github.io/GuidedVTLA-Web/"><strong>🌍 Project Page</strong></a>
-  &nbsp; · &nbsp;
-  <a href="https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC"><strong>📦 Training Data</strong></a>
-  &nbsp; · &nbsp;
-  <a href="#checkpoints"><strong>💾 Checkpoints</strong></a>
+  <a href="https://shengqi77.github.io/GuidedVTLA-Web/"><img src="https://img.shields.io/badge/Project-Website-6E83C6?style=for-the-badge&amp;labelColor=555555" alt="Project Website"></a>
+  <a href="https://shengqi77.github.io/GuidedVTLA-Web/assets/GuidedVTLA.pdf?v=bd3432e2ba28"><img src="https://img.shields.io/badge/Paper-PDF-6E83C6?style=for-the-badge&amp;labelColor=555555" alt="Paper PDF"></a>
+  <a href="#data-preparation"><img src="https://img.shields.io/badge/Training-Data-6E83C6?style=for-the-badge&amp;labelColor=555555" alt="Training Data"></a>
+  <a href="#checkpoints"><img src="https://img.shields.io/badge/Model-Checkpoints-6E83C6?style=for-the-badge&amp;labelColor=555555" alt="Checkpoints"></a>
 </p>
 
 <p align="center">
