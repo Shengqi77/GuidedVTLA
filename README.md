@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="assets/figures/title.svg?v=transparent" width="900" alt="GuidedVTLA: Where Proactive Tactile Guidance Meets Reactive Tactile Refinement">
+  <img src="assets/figures/title.svg?v=soft-gradient" width="900" alt="GuidedVTLA: Where Proactive Tactile Guidance Meets Reactive Tactile Refinement">
 </h1>
 
 <p align="center">

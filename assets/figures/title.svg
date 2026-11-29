@@ -3,10 +3,10 @@
   <desc id="subtitle">Where Proactive Tactile Guidance Meets Reactive Tactile Refinement</desc>
   <defs>
     <linearGradient id="brand-light" x1="0%" y1="0%" x2="100%" y2="75%">
-      <stop offset="5%" stop-color="#a71930"/>
-      <stop offset="35%" stop-color="#ae386e"/>
-      <stop offset="60%" stop-color="#6953a3"/>
-      <stop offset="94%" stop-color="#236e95"/>
+      <stop offset="5%" stop-color="#bb4358"/>
+      <stop offset="35%" stop-color="#b75083"/>
+      <stop offset="60%" stop-color="#7d66b5"/>
+      <stop offset="94%" stop-color="#347da4"/>
     </linearGradient>
     <linearGradient id="brand" x1="0%" y1="0%" x2="100%" y2="75%">
       <stop offset="5%" stop-color="#ffc0c6"/>
