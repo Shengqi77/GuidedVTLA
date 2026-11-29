@@ -2,12 +2,15 @@
   <img src="assets/figures/title.svg?v=pastel" width="900" alt="GuidedVTLA: Where Proactive Tactile Guidance Meets Reactive Tactile Refinement">
 </h1>
 
-<p align="center">
-  <a href="https://shengqi77.github.io/GuidedVTLA-Web/"><img src="https://img.shields.io/badge/Project-Website-6E83C6?style=for-the-badge&amp;labelColor=555555" alt="Project Website"></a>
-  <a href="https://shengqi77.github.io/GuidedVTLA-Web/assets/GuidedVTLA.pdf?v=bd3432e2ba28"><img src="https://img.shields.io/badge/Paper-PDF-6E83C6?style=for-the-badge&amp;labelColor=555555" alt="Paper PDF"></a>
-  <a href="#data-preparation"><img src="https://img.shields.io/badge/Training-Data-6E83C6?style=for-the-badge&amp;labelColor=555555" alt="Training Data"></a>
-  <a href="#checkpoints"><img src="https://img.shields.io/badge/Model-Checkpoints-6E83C6?style=for-the-badge&amp;labelColor=555555" alt="Checkpoints"></a>
-</p>
+<h3 align="center">
+  <a href="https://shengqi77.github.io/GuidedVTLA-Web/assets/GuidedVTLA.pdf?v=bd3432e2ba28">&#128221; Paper</a>
+  &nbsp; · &nbsp;
+  <a href="https://shengqi77.github.io/GuidedVTLA-Web/">&#127757; Project Page</a>
+  &nbsp; · &nbsp;
+  <a href="#data-preparation">&#128230; Training Data</a>
+  &nbsp; · &nbsp;
+  <a href="#checkpoints">&#128190; Checkpoints</a>
+</h3>
 
 <p align="center">
   <a href="#installation">Installation</a> &nbsp;·&nbsp;
