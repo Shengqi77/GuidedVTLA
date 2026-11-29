@@ -8,6 +8,8 @@
   <a href="https://shengqi77.github.io/GuidedVTLA-Web/"><strong>🌍 Project Page</strong></a>
   &nbsp; · &nbsp;
   <a href="https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC"><strong>📦 Training Data</strong></a>
+  &nbsp; · &nbsp;
+  <strong>Checkpoints</strong> &nbsp;<a href="https://huggingface.co/XSQ77/GuidedVTLA-UniVTAC-CKPT">&#129303; Hugging Face</a> &nbsp;/&nbsp; <a href="https://www.modelscope.cn/models/SHENGQIXU/GuidedVTLA-UNIVTAC-CKPT"><img src="assets/figures/modelscope.svg" width="16" height="16" alt=""> ModelScope</a>
 </p>
 
 <p align="center">
