@@ -11,10 +11,10 @@
 </p>
 
 <p align="center">
-  <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
-  <a href="#data-preparation">Data Preparation</a> &nbsp;·&nbsp;
-  <a href="#training">Training</a> &nbsp;·&nbsp;
-  <a href="#evaluation">Evaluation</a>
+  <a href="#quick-start">Step I · Install</a> &nbsp;|&nbsp;
+  <a href="#data-preparation">Step II · Prepare Data</a> &nbsp;|&nbsp;
+  <a href="#training">Step III · Train</a> &nbsp;|&nbsp;
+  <a href="#evaluation">Step IV · Evaluate</a>
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
 <a id="quick-start"></a>
 <a id="installation"></a>
 
-## 🚀 Quick Start
+## 🚀 Step I · Installation
 
 Install on Linux with CUDA and [uv](https://docs.astral.sh/uv/getting-started/installation/). The commands below use Python 3.11 and the locked dependencies.
 
@@ -40,7 +40,7 @@ source .venv/bin/activate
 
 <a id="data-preparation"></a>
 
-## 📝 Data Preparation
+## 📝 Step II · Data Preparation
 
 Download `archives/lift_can.tar.gz` from [🤗 Hugging Face](https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC/tree/main/archives) or [ModelScope](https://www.modelscope.cn/datasets/SHENGQIXU/GuidedVTLA-UniVTAC). The archive includes the prepared tactile features.
 
@@ -58,7 +58,7 @@ Extract additional task archives into the same directory. See the [data guide](d
 
 <a id="training"></a>
 
-## 🔥 Training
+## 🔥 Step III · Training
 
 The example trains Lift Can with **4 GPUs**, a **batch size of 64**, and **20,000 steps**. Set `--pretrained` to your `pi05_base` parameters directory.
 
@@ -75,7 +75,7 @@ Checkpoints are saved under `checkpoints/guidedvtla_<task>/<run-name>/`. Add `--
 
 <a id="evaluation"></a>
 
-## 🦾 UniVTAC Evaluation
+## 🦾 Step IV · UniVTAC Evaluation
 
 Start the policy server with the final checkpoint from the training example:
 
