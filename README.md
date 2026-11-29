@@ -1,31 +1,37 @@
-<div align="center">
-
-# GuidedVTLA
-
-### Proactive Tactile Guidance and Reactive Tactile Refinement
-
-</div>
-
-🌍 **Project page:** [shengqi77.github.io/GuidedVTLA](https://shengqi77.github.io/GuidedVTLA/)
+<h1 align="center">GuidedVTLA</h1>
 
 <p align="center">
-  <img src="assets/figures/overview.png" alt="GuidedVTLA: contact-aware action generation and refinement" width="100%">
+  <strong>Proactive Tactile Guidance · Reactive Tactile Refinement</strong><br>
+  Contact-aware action generation and refinement for robotic manipulation
 </p>
 
-GuidedVTLA combines proactive tactile guidance with reactive refinement for contact-rich manipulation.
+<p align="center">
+  🌍 <strong>Project page:</strong> <a href="https://shengqi77.github.io/GuidedVTLA/">shengqi77.github.io/GuidedVTLA</a>
+</p>
 
 <p align="center">
-  <a href="#installation">Installation</a> ·
-  <a href="#data-preparation">Data</a> ·
-  <a href="#training">Training</a> ·
+  <img src="https://img.shields.io/badge/Python-3.11-4B7096?style=flat-square" alt="Python 3.11">
+  <img src="https://img.shields.io/badge/JAX-0.5.3-64748B?style=flat-square" alt="JAX 0.5.3">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-748579?style=flat-square" alt="Apache 2.0 license"></a>
+</p>
+
+<p align="center">
+  <a href="#installation">Installation</a> &nbsp; / &nbsp;
+  <a href="#data-preparation">Data</a> &nbsp; / &nbsp;
+  <a href="#training">Training</a> &nbsp; / &nbsp;
   <a href="#evaluation">Evaluation</a>
+</p>
+
+<p align="center">
+  <img src="assets/figures/overview.png" alt="Comparison of VTLA architectures and contact-aware action refinement" width="100%">
+  <br><sub>Shared tactile guidance coordinates action generation and online refinement.</sub>
 </p>
 
 <a id="installation"></a>
 
 ## 🚀 Installation
 
-Linux, Python 3.11, and CUDA are required. Install UniVTAC in a separate environment for simulation.
+**Requirements:** Linux · Python 3.11 · CUDA. Use a separate environment for UniVTAC.
 
 ```bash
 git clone https://github.com/Shengqi77/GuidedVTLA.git
@@ -39,7 +45,7 @@ source .venv/bin/activate
 
 ## 📝 Data Preparation
 
-Prepare the datasets following [Data Preparation](docs/DATA.md), then generate tactile features:
+Prepare the [dataset and tactile sidecars](docs/DATA.md), then run:
 
 ```bash
 export HF_LEROBOT_HOME=/path/to/lerobot
@@ -51,7 +57,7 @@ python scripts/prepare_data.py lift_can
 
 ## 🔥 Training
 
-The default configuration uses four GPUs, a batch size of 64, and 20,000 training steps.
+**Default setup:** 4 GPUs · batch size 64 · 20,000 steps.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0,1,2,3 python scripts/train.py \
@@ -68,7 +74,7 @@ Checkpoints are saved to `checkpoints/guidedvtla_<task>/<run-name>/`. Add `--res
 
 ## 🦾 Evaluation
 
-Start the policy server:
+**1. Start the policy server**
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python scripts/serve.py \
@@ -76,7 +82,10 @@ CUDA_VISIBLE_DEVICES=0 python scripts/serve.py \
   --host 0.0.0.0 --port 9160
 ```
 
-Install the UniVTAC adapter:
+<details>
+<summary><strong>2. Set up UniVTAC and run evaluation</strong></summary>
+
+Install the adapter:
 
 ```bash
 python scripts/install_univtac.py \
@@ -96,7 +105,22 @@ python policy/guidedvtla/eval_controls.py \
   --start_seed 1000000 --max_seed 1000049 --total_num 50 --headless
 ```
 
-Supported tasks: `lift_can`, `lift_bottle`, `pull_out_key`, `grasp_classify`, `insert_hole`, `insert_tube`, `insert_HDMI`, and `put_bottle_in_shelf`. Task settings are in `configs/tasks.json`.
+</details>
+
+<details>
+<summary><strong>Supported tasks</strong></summary>
+
+| Manipulation | Insertion |
+| :--- | :--- |
+| `lift_can` | `insert_hole` |
+| `lift_bottle` | `insert_tube` |
+| `pull_out_key` | `insert_HDMI` |
+| `grasp_classify` | |
+| `put_bottle_in_shelf` | |
+
+Task settings: [`configs/tasks.json`](configs/tasks.json).
+
+</details>
 
 <a id="acknowledgements"></a>
 
@@ -104,8 +128,4 @@ Supported tasks: `lift_can`, `lift_bottle`, `pull_out_key`, `grasp_classify`, `i
 
 Built on [OpenPI](https://github.com/Physical-Intelligence/openpi). We thank the OpenPI and UniVTAC teams for their work.
 
-<a id="license"></a>
-
-## 📄 License
-
-Code is distributed under [Apache-2.0](LICENSE). Model weights, datasets, and simulator assets are provided separately under their respective licenses.
+Code: [Apache-2.0](LICENSE). Model weights, datasets, and simulator assets retain their respective licenses.
