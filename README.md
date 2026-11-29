@@ -1,35 +1,34 @@
 <h1 align="center">GuidedVTLA</h1>
 
-<p align="center"><em>Where Proactive Tactile Guidance Meets Reactive Tactile Refinement</em></p>
+<p align="center">Where Proactive Tactile Guidance Meets Reactive Tactile Refinement</p>
 
 <p align="center">
   <a href="https://shengqi77.github.io/GuidedVTLA-Web/assets/GuidedVTLA.pdf?v=bd3432e2ba28"><strong>📝 Paper</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://shengqi77.github.io/GuidedVTLA/"><strong>🌍 Project page</strong></a>
-  &nbsp; · &nbsp;
-  <a href="docs/DATA.md"><strong>📚 Documentation</strong></a>
+  <a href="https://shengqi77.github.io/GuidedVTLA-Web/"><strong>🌍 Project Page</strong></a>
   &nbsp; · &nbsp;
   <a href="https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC"><strong>📦 Training Data</strong></a>
 </p>
 
 <p align="center">
-  <img src="assets/figures/overview.png" alt="GuidedVTLA overview: proactive tactile guidance and contact-aware action refinement" width="100%">
-</p>
-
-**GuidedVTLA** is a slow–fast vision-tactile-language-action model for contact-rich manipulation. Shared tactile guidance coordinates action generation and online refinement, while a compact spectral subspace supports smooth corrections.
-
-<p align="center">
-  <a href="#installation">Installation</a> &nbsp; | &nbsp;
-  <a href="#data-preparation">Data Preparation</a> &nbsp; | &nbsp;
-  <a href="#training">Training</a> &nbsp; | &nbsp;
+  <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
+  <a href="#data-preparation">Data Preparation</a> &nbsp;·&nbsp;
+  <a href="#training">Training</a> &nbsp;·&nbsp;
   <a href="#evaluation">Evaluation</a>
 </p>
 
+<p align="center">
+  <img src="assets/figures/overview.png" alt="GuidedVTLA overview: proactive tactile guidance and contact-aware action refinement" width="900">
+</p>
+
+**GuidedVTLA** uses shared tactile guidance for action generation and online refinement in contact-rich manipulation.
+
+<a id="quick-start"></a>
 <a id="installation"></a>
 
-## 🚀 Installation
+## 🚀 Quick Start
 
-**Linux · Python 3.11 · CUDA** &nbsp; — &nbsp; Dependencies are pinned in `uv.lock`.
+Install on Linux with CUDA and [uv](https://docs.astral.sh/uv/getting-started/installation/). The commands below use Python 3.11 and the locked dependencies.
 
 ```bash
 git clone https://github.com/Shengqi77/GuidedVTLA.git
@@ -43,20 +42,25 @@ source .venv/bin/activate
 
 ## 📝 Data Preparation
 
-Download the training data from [🤗 Hugging Face](https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC) or [ModelScope](https://www.modelscope.cn/datasets/SHENGQIXU/GuidedVTLA-UniVTAC). Extract the task archives into one directory; tactile features are included. See the [data guide](docs/DATA.md) for the format.
+Download `archives/lift_can.tar.gz` from [🤗 Hugging Face](https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC/tree/main/archives) or [ModelScope](https://www.modelscope.cn/datasets/SHENGQIXU/GuidedVTLA-UniVTAC). The archive includes the prepared tactile features.
 
-Set the extracted data paths:
+From the GuidedVTLA repository, run:
 
 ```bash
-export HF_LEROBOT_HOME=/path/to/lerobot
-export GUIDED_DATA_ROOT=/path/to/tactile
+DATA_ROOT="$PWD/datasets"
+mkdir -p "$DATA_ROOT"
+tar -xzf /path/to/lift_can.tar.gz -C "$DATA_ROOT"
+export HF_LEROBOT_HOME="$DATA_ROOT/lerobot"
+export GUIDED_DATA_ROOT="$DATA_ROOT/tactile"
 ```
+
+Extract additional task archives into the same directory. See the [data guide](docs/DATA.md) for the dataset layout.
 
 <a id="training"></a>
 
 ## 🔥 Training
 
-The default recipe uses **4 GPUs**, a **batch size of 64**, and **20,000 steps**. Initialize training from the `pi05_base` weights; these are not included in the dataset.
+The example trains Lift Can with **4 GPUs**, a **batch size of 64**, and **20,000 steps**. Set `--pretrained` to your `pi05_base` parameters directory.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0,1,2,3 python scripts/train.py \
@@ -67,22 +71,22 @@ CUDA_VISIBLE_DEVICES=0,1,2,3 python scripts/train.py \
   --run-name default
 ```
 
-Checkpoints: `checkpoints/guidedvtla_<task>/<run-name>/`. Add `--resume` to continue an existing run.
+Checkpoints are saved under `checkpoints/guidedvtla_<task>/<run-name>/`. Add `--resume` to continue an existing run.
 
 <a id="evaluation"></a>
 
-## 🦾 Evaluation
+## 🦾 UniVTAC Evaluation
 
-Start the policy server with a trained checkpoint:
+Start the policy server with the final checkpoint from the training example:
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python scripts/serve.py \
   --task lift_can \
-  --checkpoint /path/to/checkpoint/19999 \
+  --checkpoint checkpoints/guidedvtla_lift_can/default/19999 \
   --host 0.0.0.0 --port 9160
 ```
 
-Run the simulator in a separate UniVTAC environment. See the **[evaluation guide](docs/EVALUATION.md)** for adapter setup, evaluation commands, and the eight supported tasks.
+Follow the **[evaluation guide](docs/EVALUATION.md)** to install the adapter and run the simulator. It also lists all eight task names.
 
 ## ❤️ Acknowledgements
 
