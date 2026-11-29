@@ -96,20 +96,24 @@ Checkpoints are saved under `checkpoints/guidedvtla_<task>/<run-name>/`. Add `--
 
 ## 🦾 UniVTAC Evaluation
 
-Download your task checkpoint from [Hugging Face](https://huggingface.co/XSQ77/GuidedVTLA-UniVTAC-CKPT) or [ModelScope](https://www.modelscope.cn/models/SHENGQIXU/GuidedVTLA-UNIVTAC-CKPT).
+### Step I · Download the task checkpoint
 
-### Step I · Start the policy server
+Choose [Hugging Face](https://huggingface.co/XSQ77/GuidedVTLA-UniVTAC-CKPT) or [ModelScope](https://www.modelscope.cn/models/SHENGQIXU/GuidedVTLA-UNIVTAC-CKPT). For Lift Can, download the whole `lift_can/19999/` folder, including `params/` and `assets/`. With the Hugging Face CLI:
 
-Start the policy server with the final checkpoint from the training example:
+```bash
+hf download XSQ77/GuidedVTLA-UniVTAC-CKPT --include "lift_can/19999/**" --local-dir checkpoints
+```
+
+### Step II · Start the policy server
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python scripts/serve.py \
   --task lift_can \
-  --checkpoint checkpoints/guidedvtla_lift_can/default/19999 \
+  --checkpoint checkpoints/lift_can/19999 \
   --host 0.0.0.0 --port 9160
 ```
 
-### Step II · Install the UniVTAC adapter
+### Step III · Install the UniVTAC adapter
 
 ```bash
 python scripts/install_univtac.py \
@@ -117,7 +121,7 @@ python scripts/install_univtac.py \
   --host POLICY_SERVER_HOST --port 9160
 ```
 
-### Step III · Run the simulator
+### Step IV · Run the simulator
 
 Use the UniVTAC environment to run the Lift Can command in the [evaluation guide](docs/EVALUATION.md), which also lists all eight task names.
 
