@@ -1,0 +1,19 @@
+use_seed: true
+episode_num: 50
+max_seed: 300
+sensor_type: gsmini
+video_frequency: 1
+observations:
+  camera:
+  - rgb
+  tactile:
+  - rgb
+  - rgb_marker
+  - marker
+  - depth
+  - pose
+  embodiment:
+  - joint
+  - ee
+  actor: true
+step_lim: 600

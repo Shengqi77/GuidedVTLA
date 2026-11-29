@@ -1,0 +1,74 @@
+{
+  "grasp_classify": {
+    "prompt": "Grasp the object",
+    "K_TRANS": 0.0933,
+    "K_CUM": 0.1357,
+    "bias_npz": null,
+    "anchor_free": true,
+    "execute_steps": 16,
+    "step_limit": 300
+  },
+  "insert_HDMI": {
+    "prompt": "Insert the HDMI plug into the port",
+    "K_TRANS": 0.0321,
+    "K_CUM": 0.0612,
+    "bias_npz": null,
+    "anchor_free": true,
+    "execute_steps": 16,
+    "step_limit": 600
+  },
+  "insert_hole": {
+    "prompt": "Insert the peg into the hole",
+    "K_TRANS": 1.0571,
+    "K_CUM": 0.9563,
+    "bias_npz": "assets/calibration/marker_bias_lift_can_sim_xsq.npz",
+    "anchor_free": false,
+    "execute_steps": 16,
+    "step_limit": 500
+  },
+  "insert_tube": {
+    "prompt": "Insert the tube into the holder",
+    "K_TRANS": 0.2133,
+    "K_CUM": 0.624,
+    "bias_npz": "assets/calibration/marker_bias_lift_can_sim_xsq.npz",
+    "anchor_free": false,
+    "execute_steps": 16,
+    "step_limit": 300
+  },
+  "lift_bottle": {
+    "prompt": "Lift the bottle",
+    "K_TRANS": 0.2552,
+    "K_CUM": 0.6237,
+    "bias_npz": "assets/calibration/marker_bias_lift_bottle_sim_xsq.npz",
+    "anchor_free": false,
+    "execute_steps": 40,
+    "step_limit": 500
+  },
+  "lift_can": {
+    "prompt": "Lift the can",
+    "K_TRANS": 0.0641,
+    "K_CUM": 0.1452,
+    "bias_npz": "assets/calibration/marker_bias_lift_can_sim_xsq.npz",
+    "anchor_free": false,
+    "execute_steps": 16,
+    "step_limit": 500
+  },
+  "pull_out_key": {
+    "prompt": "Pull out the key",
+    "K_TRANS": 0.1154,
+    "K_CUM": 0.3157,
+    "bias_npz": null,
+    "anchor_free": true,
+    "execute_steps": 16,
+    "step_limit": 300
+  },
+  "put_bottle_in_shelf": {
+    "prompt": "Put the bottle in the shelf",
+    "K_TRANS": 0.2462,
+    "K_CUM": 0.3667,
+    "bias_npz": "assets/calibration/marker_bias_put_bottle_in_shelf_sim_xsq.npz",
+    "anchor_free": false,
+    "execute_steps": 16,
+    "step_limit": 600
+  }
+}

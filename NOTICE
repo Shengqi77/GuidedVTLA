@@ -1,0 +1,10 @@
+GuidedVTLA signed RGB simulation implementation
+
+Includes modified OpenPI source code and OpenPI client components.
+Upstream: https://github.com/Physical-Intelligence/openpi
+License: Apache License, Version 2.0 (see LICENSE).
+
+Modifications include tactile model components, simulation data transforms,
+signed transient guidance, training configurations, and deployment adapters.
+External dependencies, model weights and UniVTAC assets are not relicensed
+by this repository. Their original license terms continue to apply.

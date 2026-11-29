@@ -1,0 +1,22 @@
+policy_name: guidedvtla_signed.deploy_signed
+seed: 0
+instruction_type: seen
+instuction_file: null
+host: 127.0.0.1
+port: 9160
+prompt: Lift the bottle
+chunk_offset: 1
+execute_steps: 40
+send_wrist: true
+use_tactile: true
+n_tac: 5
+n_hist: 8
+tac_hw: 128
+bias_npz: __GENERATED_BY_INSTALLER__
+connect_timeout_s: 180
+retry_sleep_s: 5
+save_debug_every: 0
+force: true
+k_trans: 0.2552
+k_cum: 0.6237
+anchor_free: false

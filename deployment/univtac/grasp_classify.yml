@@ -1,0 +1,22 @@
+policy_name: guidedvtla_signed.deploy_signed
+seed: 0
+instruction_type: seen
+instuction_file: null
+host: 127.0.0.1
+port: 9160
+prompt: Grasp the object
+chunk_offset: 1
+execute_steps: 16
+send_wrist: true
+use_tactile: true
+n_tac: 5
+n_hist: 8
+tac_hw: 128
+anchor_free: true
+connect_timeout_s: 180
+retry_sleep_s: 5
+save_debug_every: 0
+force: true
+k_trans: 0.0933
+k_cum: 0.1357
+bias_npz: null
