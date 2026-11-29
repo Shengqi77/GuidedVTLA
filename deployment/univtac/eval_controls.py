@@ -221,7 +221,7 @@ def main():
     env_cfg:BaseTaskCfg = task_module.TaskCfg()
     env_cfg.save_dir = Path('eval_result') / policy_name / task_file_name / deploy_config_file.stem / curr_time
     env_cfg.decimation = task_config.get("decimation", env_cfg.decimation)
-    # --- ri_sim_xsq ADDITION (this file only) -------------------------------
+    # --- simulation ADDITION (this file only) -------------------------------
     # scripts/eval_policy.py forwards decimation but never render_interval, so
     # sim.render_interval stays frozen at the BaseTaskCfg class default (1).
     # Read it from the task YAML when the key is present; absent -> identical
@@ -238,10 +238,10 @@ def main():
     _ud = task_config.get("uipc_dt", None)
     if _ud is not None:
         env_cfg.uipc_sim.dt = float(eval(str(_ud)))
-    print(f"[ri_sim_xsq] decimation={env_cfg.decimation} "
+    print(f"[simulation] decimation={env_cfg.decimation} "
           f"sim.render_interval={env_cfg.sim.render_interval} "
           f"sim.dt={env_cfg.sim.dt} uipc.dt={env_cfg.uipc_sim.dt}", flush=True)
-    # --- end ri_sim_xsq ADDITION -------------------------------------------
+    # --- end simulation ADDITION -------------------------------------------
     env_cfg.obs_data_type = task_config.get("observations", {})
     env_cfg.save_frequency = task_config.get("save_frequency", env_cfg.save_frequency)
     env_cfg.video_frequency = task_config.get("video_frequency", env_cfg.video_frequency)

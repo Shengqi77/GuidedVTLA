@@ -13,7 +13,7 @@ def main():
     p.add_argument('--host', required=True, help='Policy server hostname/IP reachable from the simulator')
     p.add_argument('--port', type=int, default=9160)
     a = p.parse_args()
-    dest = a.univtac_root.resolve()/'policy/guidedvtla_signed'
+    dest = a.univtac_root.resolve()/'policy/guidedvtla'
     if dest.exists():
         raise FileExistsError(f'{dest}: preserve or rename the existing client before installing')
     if not (a.univtac_root/'envs/_base_task.py').is_file():

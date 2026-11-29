@@ -1,4 +1,4 @@
-"""GuidedVTLA signed RGB simulation implementation."""
+"""GuidedVTLA simulation implementation."""
 from __future__ import annotations
 
 import argparse
@@ -14,8 +14,8 @@ import numpy as np
 
 
 import os
-sys.path.insert(0, str(pathlib.Path(os.environ["OPENPI_ROOT"]) / "XSQ_data_convert"))
-import signed_feature as MF  # noqa: E402  the TRAINING featuriser, reused as-is
+sys.path.insert(0, str(pathlib.Path(os.environ["OPENPI_ROOT"]) / "data_processing"))
+import tactile_features as MF  # noqa: E402  the TRAINING featuriser, reused as-is
 
 from openpi.policies import policy_config as _policy_config  # noqa: E402
 from openpi.serving import websocket_policy_server  # noqa: E402
@@ -236,7 +236,7 @@ class WindowedSimPolicy:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", default="signed_config", choices=["signed_config"])
+    ap.add_argument("--config", default="model_config", choices=["model_config"])
     ap.add_argument("--sigma", type=float, default=None, help="src_sigma, for the A2A arms")
     ap.add_argument("--task", required=True,
                     help="task name, for the multi-task factory config module")
@@ -252,7 +252,7 @@ def main():
     a = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
-    import signed_config as mod
+    import model_config as mod
     meta = json.loads((pathlib.Path(os.environ['OPENPI_ROOT']) / 'configs/tasks.json').read_text())[a.task]
     MF.K_TRANS, MF.K_CUM = meta['K_TRANS'], meta['K_CUM']
     MF.BIAS_NPZ = str(pathlib.Path(os.environ['OPENPI_ROOT']) / meta['bias_npz']) if meta['bias_npz'] else None

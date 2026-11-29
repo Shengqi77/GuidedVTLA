@@ -23,8 +23,6 @@ import openpi.policies.libero_policy as libero_policy
 import openpi.shared.download as _download
 import openpi.shared.normalize as _normalize
 import openpi.training.droid_rlds_dataset as droid_rlds_dataset
-import openpi.training.misc.polaris_config as polaris_config
-import openpi.training.misc.roboarena_config as roboarena_config
 import openpi.training.optimizer as _optimizer
 import openpi.training.weight_loaders as weight_loaders
 import openpi.transforms as _transforms
@@ -520,8 +518,6 @@ class TrainConfig:
             raise ValueError("Cannot resume and overwrite at the same time.")
 
 
-import openpi.training.univtac_config_xsq as univtac_config_xsq  # noqa: E402
-import openpi.training.ur7e_config as ur7e_config  # noqa: E402
 
 
 # Use `get_config` if you need to get a config by name in your code.

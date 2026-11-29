@@ -1,1 +1,1 @@
-"""GuidedVTLA signed RGB simulation implementation."""
+"""GuidedVTLA simulation implementation."""

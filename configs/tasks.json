@@ -21,7 +21,7 @@
     "prompt": "Insert the peg into the hole",
     "K_TRANS": 1.0571,
     "K_CUM": 0.9563,
-    "bias_npz": "assets/calibration/marker_bias_lift_can_sim_xsq.npz",
+    "bias_npz": "assets/calibration/marker_bias_lift_can_sim.npz",
     "anchor_free": false,
     "execute_steps": 16,
     "step_limit": 500
@@ -30,7 +30,7 @@
     "prompt": "Insert the tube into the holder",
     "K_TRANS": 0.2133,
     "K_CUM": 0.624,
-    "bias_npz": "assets/calibration/marker_bias_lift_can_sim_xsq.npz",
+    "bias_npz": "assets/calibration/marker_bias_lift_can_sim.npz",
     "anchor_free": false,
     "execute_steps": 16,
     "step_limit": 300
@@ -39,7 +39,7 @@
     "prompt": "Lift the bottle",
     "K_TRANS": 0.2552,
     "K_CUM": 0.6237,
-    "bias_npz": "assets/calibration/marker_bias_lift_bottle_sim_xsq.npz",
+    "bias_npz": "assets/calibration/marker_bias_lift_bottle_sim.npz",
     "anchor_free": false,
     "execute_steps": 40,
     "step_limit": 500
@@ -48,7 +48,7 @@
     "prompt": "Lift the can",
     "K_TRANS": 0.0641,
     "K_CUM": 0.1452,
-    "bias_npz": "assets/calibration/marker_bias_lift_can_sim_xsq.npz",
+    "bias_npz": "assets/calibration/marker_bias_lift_can_sim.npz",
     "anchor_free": false,
     "execute_steps": 16,
     "step_limit": 500
@@ -66,7 +66,7 @@
     "prompt": "Put the bottle in the shelf",
     "K_TRANS": 0.2462,
     "K_CUM": 0.3667,
-    "bias_npz": "assets/calibration/marker_bias_put_bottle_in_shelf_sim_xsq.npz",
+    "bias_npz": "assets/calibration/marker_bias_put_bottle_in_shelf_sim.npz",
     "anchor_free": false,
     "execute_steps": 16,
     "step_limit": 600

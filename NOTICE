@@ -1,4 +1,4 @@
-GuidedVTLA signed RGB simulation implementation
+GuidedVTLA simulation implementation
 
 Includes modified OpenPI source code and OpenPI client components.
 Upstream: https://github.com/Physical-Intelligence/openpi

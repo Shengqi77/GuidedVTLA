@@ -1,4 +1,4 @@
-policy_name: guidedvtla_signed.deploy_signed
+policy_name: guidedvtla.deploy
 seed: 0
 instruction_type: seen
 instuction_file: null

@@ -1,7 +1,7 @@
 [project]
 name = "openpi"
 version = "0.1.0"
-description = "GuidedVTLA signed RGB simulation implementation, based on OpenPI"
+description = "GuidedVTLA simulation implementation, based on OpenPI"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { file = "LICENSE" }
