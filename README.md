@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
+  <a href="#installation">Installation</a> &nbsp;·&nbsp;
   <a href="#data-preparation">Data Preparation</a> &nbsp;·&nbsp;
   <a href="#training">Training</a> &nbsp;·&nbsp;
   <a href="#evaluation">Evaluation</a>
@@ -38,7 +38,7 @@ Both experts use the same tactile guidance: the slow expert uses it to route act
 <a id="quick-start"></a>
 <a id="installation"></a>
 
-## 🚀 Quick Start
+## 🛠️ Installation
 
 Install on Linux with CUDA and [uv](https://docs.astral.sh/uv/getting-started/installation/). The commands below use Python 3.11 and the locked dependencies.
 
