@@ -23,6 +23,12 @@
 
 **GuidedVTLA** uses shared tactile guidance for action generation and online refinement in contact-rich manipulation.
 
+## Method Overview
+
+<p align="center">
+  <a href="assets/figures/method.webp"><img src="assets/figures/method.webp" alt="GuidedVTLA architecture showing shared tactile guidance for slow expert routing and fast spectral refinement" width="900"></a>
+</p>
+
 <a id="quick-start"></a>
 <a id="installation"></a>
 
