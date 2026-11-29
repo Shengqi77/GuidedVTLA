@@ -11,10 +11,10 @@
 </p>
 
 <p align="center">
-  <a href="#quick-start">Step I · Install</a> &nbsp;|&nbsp;
-  <a href="#data-preparation">Step II · Prepare Data</a> &nbsp;|&nbsp;
-  <a href="#training">Step III · Train</a> &nbsp;|&nbsp;
-  <a href="#evaluation">Step IV · Evaluate</a>
+  <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
+  <a href="#data-preparation">Data Preparation</a> &nbsp;·&nbsp;
+  <a href="#training">Training</a> &nbsp;·&nbsp;
+  <a href="#evaluation">Evaluation</a>
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
 <a id="quick-start"></a>
 <a id="installation"></a>
 
-## 🚀 Step I · Installation
+## 🚀 Quick Start
 
 Install on Linux with CUDA and [uv](https://docs.astral.sh/uv/getting-started/installation/). The commands below use Python 3.11 and the locked dependencies.
 
@@ -40,7 +40,7 @@ source .venv/bin/activate
 
 <a id="data-preparation"></a>
 
-## 📝 Step II · Data Preparation
+## 📝 Data Preparation
 
 Download `archives/lift_can.tar.gz` from [🤗 Hugging Face](https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC/tree/main/archives) or [ModelScope](https://www.modelscope.cn/datasets/SHENGQIXU/GuidedVTLA-UniVTAC). The archive includes the prepared tactile features.
 
@@ -58,9 +58,15 @@ Extract additional task archives into the same directory. See the [data guide](d
 
 <a id="training"></a>
 
-## 🔥 Step III · Training
+## 🔥 Training
 
-The example trains Lift Can with **4 GPUs**, a **batch size of 64**, and **20,000 steps**. Set `--pretrained` to your `pi05_base` parameters directory.
+### Step I · Set the training inputs
+
+Set the two paths from [Data Preparation](#data-preparation) and locate your `pi05_base` parameters directory.
+
+### Step II · Run training
+
+The Lift Can example uses **4 GPUs**, a **batch size of 64**, and **20,000 steps**.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0,1,2,3 python scripts/train.py \
@@ -75,7 +81,9 @@ Checkpoints are saved under `checkpoints/guidedvtla_<task>/<run-name>/`. Add `--
 
 <a id="evaluation"></a>
 
-## 🦾 Step IV · UniVTAC Evaluation
+## 🦾 UniVTAC Evaluation
+
+### Step I · Start the policy server
 
 Start the policy server with the final checkpoint from the training example:
 
@@ -86,7 +94,17 @@ CUDA_VISIBLE_DEVICES=0 python scripts/serve.py \
   --host 0.0.0.0 --port 9160
 ```
 
-Follow the **[evaluation guide](docs/EVALUATION.md)** to install the adapter and run the simulator. It also lists all eight task names.
+### Step II · Install the UniVTAC adapter
+
+```bash
+python scripts/install_univtac.py \
+  --univtac-root /path/to/UniVTAC \
+  --host POLICY_SERVER_HOST --port 9160
+```
+
+### Step III · Run the simulator
+
+Use the UniVTAC environment to run the Lift Can command in the [evaluation guide](docs/EVALUATION.md), which also lists all eight task names.
 
 ## ❤️ Acknowledgements
 
