@@ -17,7 +17,7 @@
   <a href="#evaluation">Evaluation</a>
 </p>
 
-## GuidedVTLA at a Glance
+## Conceptual Overview
 
 <p align="center">
   <img src="assets/figures/overview.png" alt="GuidedVTLA overview: proactive tactile guidance and contact-aware action refinement" width="900">
@@ -25,13 +25,13 @@
 
 **GuidedVTLA** uses shared tactile guidance for action generation and online refinement in contact-rich manipulation.
 
-## Method Overview
-
-Both experts use the same tactile guidance: the slow expert uses it to route action generation, while the fast expert uses it to control the strength of low-frequency corrections during execution.
+## Method Framework
 
 <p align="center">
   <a href="assets/figures/method.webp"><img src="assets/figures/method.webp" alt="GuidedVTLA architecture showing shared tactile guidance for slow expert routing and fast spectral refinement" width="900"></a>
 </p>
+
+Both experts use the same tactile guidance: the slow expert uses it to route action generation, while the fast expert uses it to control the strength of low-frequency corrections during execution.
 
 <a id="quick-start"></a>
 <a id="installation"></a>
