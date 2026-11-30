@@ -154,3 +154,5 @@ Built on [OpenPI](https://github.com/Physical-Intelligence/openpi). We thank the
 ---
 
 Code is released under [Apache-2.0](LICENSE). Model weights, datasets, and simulator assets retain their respective licenses.
+
+<p align="center">Please kindly give us a star ⭐ if this project helps you.</p>
