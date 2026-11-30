@@ -54,7 +54,18 @@ source .venv/bin/activate
 
 ## 📝 Data Preparation
 
-Download `archives/lift_can.tar.gz` from [🤗 Hugging Face](https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC/tree/main/archives) or <a href="https://www.modelscope.cn/datasets/SHENGQIXU/GuidedVTLA-UniVTAC"><img src="assets/figures/modelscope.svg" alt="" width="16" height="16"> ModelScope</a>. The archive includes the prepared tactile features.
+Each task archive includes demonstrations and prepared tactile features.
+
+| Task | 🤗 Hugging Face | <img src="assets/figures/modelscope.svg" alt="" width="16" height="16"> ModelScope |
+| :--- | :---: | :---: |
+| Lift Can | [Download](https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC/resolve/main/archives/lift_can.tar.gz?download=true) | [Download](https://www.modelscope.cn/datasets/SHENGQIXU/GuidedVTLA-UniVTAC/resolve/master/archives/lift_can.tar.gz) |
+| Lift Bottle | [Download](https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC/resolve/main/archives/lift_bottle.tar.gz?download=true) | [Download](https://www.modelscope.cn/datasets/SHENGQIXU/GuidedVTLA-UniVTAC/resolve/master/archives/lift_bottle.tar.gz) |
+| Pull-out Key | [Download](https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC/resolve/main/archives/pull_out_key.tar.gz?download=true) | [Download](https://www.modelscope.cn/datasets/SHENGQIXU/GuidedVTLA-UniVTAC/resolve/master/archives/pull_out_key.tar.gz) |
+| Grasp Classify | [Download](https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC/resolve/main/archives/grasp_classify.tar.gz?download=true) | [Download](https://www.modelscope.cn/datasets/SHENGQIXU/GuidedVTLA-UniVTAC/resolve/master/archives/grasp_classify.tar.gz) |
+| Insert Hole | [Download](https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC/resolve/main/archives/insert_hole.tar.gz?download=true) | [Download](https://www.modelscope.cn/datasets/SHENGQIXU/GuidedVTLA-UniVTAC/resolve/master/archives/insert_hole.tar.gz) |
+| Insert Tube | [Download](https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC/resolve/main/archives/insert_tube.tar.gz?download=true) | [Download](https://www.modelscope.cn/datasets/SHENGQIXU/GuidedVTLA-UniVTAC/resolve/master/archives/insert_tube.tar.gz) |
+| Insert HDMI | [Download](https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC/resolve/main/archives/insert_hdmi.tar.gz?download=true) | [Download](https://www.modelscope.cn/datasets/SHENGQIXU/GuidedVTLA-UniVTAC/resolve/master/archives/insert_hdmi.tar.gz) |
+| Put Bottle in Shelf | [Download](https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC/resolve/main/archives/put_bottle_in_shelf.tar.gz?download=true) | [Download](https://www.modelscope.cn/datasets/SHENGQIXU/GuidedVTLA-UniVTAC/resolve/master/archives/put_bottle_in_shelf.tar.gz) |
 
 From the GuidedVTLA repository, run:
 
@@ -98,7 +109,18 @@ Checkpoints are saved under `checkpoints/guidedvtla_<task>/<run-name>/`. Add `--
 
 ### Step I · Download the task checkpoint
 
-Choose [🤗 Hugging Face](https://huggingface.co/XSQ77/GuidedVTLA-UniVTAC-CKPT) or <a href="https://www.modelscope.cn/models/SHENGQIXU/GuidedVTLA-UNIVTAC-CKPT"><img src="assets/figures/modelscope.svg" alt="" width="16" height="16"> ModelScope</a>. For Lift Can, download the whole `lift_can/19999/` folder, including `params/` and `assets/`. With the Hugging Face CLI:
+| Task | 🤗 Hugging Face | <img src="assets/figures/modelscope.svg" alt="" width="16" height="16"> ModelScope |
+| :--- | :---: | :---: |
+| Lift Can | [Checkpoint](https://huggingface.co/XSQ77/GuidedVTLA-UniVTAC-CKPT/tree/main/lift_can/19999) | [Checkpoint](https://www.modelscope.cn/models/SHENGQIXU/GuidedVTLA-UNIVTAC-CKPT/files?path=lift_can%2F19999) |
+| Lift Bottle | [Checkpoint](https://huggingface.co/XSQ77/GuidedVTLA-UniVTAC-CKPT/tree/main/lift_bottle/19999) | [Checkpoint](https://www.modelscope.cn/models/SHENGQIXU/GuidedVTLA-UNIVTAC-CKPT/files?path=lift_bottle%2F19999) |
+| Pull-out Key | [Checkpoint](https://huggingface.co/XSQ77/GuidedVTLA-UniVTAC-CKPT/tree/main/pull_out_key/19999) | [Checkpoint](https://www.modelscope.cn/models/SHENGQIXU/GuidedVTLA-UNIVTAC-CKPT/files?path=pull_out_key%2F19999) |
+| Grasp Classify | [Checkpoint](https://huggingface.co/XSQ77/GuidedVTLA-UniVTAC-CKPT/tree/main/grasp_classify/19999) | [Checkpoint](https://www.modelscope.cn/models/SHENGQIXU/GuidedVTLA-UNIVTAC-CKPT/files?path=grasp_classify%2F19999) |
+| Insert Hole | [Checkpoint](https://huggingface.co/XSQ77/GuidedVTLA-UniVTAC-CKPT/tree/main/insert_hole/19999) | [Checkpoint](https://www.modelscope.cn/models/SHENGQIXU/GuidedVTLA-UNIVTAC-CKPT/files?path=insert_hole%2F19999) |
+| Insert Tube | [Checkpoint](https://huggingface.co/XSQ77/GuidedVTLA-UniVTAC-CKPT/tree/main/insert_tube/19999) | [Checkpoint](https://www.modelscope.cn/models/SHENGQIXU/GuidedVTLA-UNIVTAC-CKPT/files?path=insert_tube%2F19999) |
+| Insert HDMI | [Checkpoint](https://huggingface.co/XSQ77/GuidedVTLA-UniVTAC-CKPT/tree/main/insert_HDMI/19999) | [Checkpoint](https://www.modelscope.cn/models/SHENGQIXU/GuidedVTLA-UNIVTAC-CKPT/files?path=insert_HDMI%2F19999) |
+| Put Bottle in Shelf | [Checkpoint](https://huggingface.co/XSQ77/GuidedVTLA-UniVTAC-CKPT/tree/main/put_bottle_in_shelf/19999) | [Checkpoint](https://www.modelscope.cn/models/SHENGQIXU/GuidedVTLA-UNIVTAC-CKPT/files?path=put_bottle_in_shelf%2F19999) |
+
+Download the complete task directory, including `params/` and `assets/`. For Lift Can with the Hugging Face CLI:
 
 ```bash
 hf download XSQ77/GuidedVTLA-UniVTAC-CKPT --include "lift_can/19999/**" --local-dir checkpoints
