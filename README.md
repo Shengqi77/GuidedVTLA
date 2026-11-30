@@ -107,6 +107,8 @@ Checkpoints are saved under `checkpoints/guidedvtla_<task>/<run-name>/`. Add `--
 
 ## 🦾 UniVTAC Evaluation
 
+Set up **Isaac Sim 4.5 + Isaac Lab 2.1.1** using our [UniVTAC setup and evaluation guide](docs/EVALUATION.md). The simulator uses a separate Python 3.10 environment.
+
 ### Step I · Download the task checkpoint
 
 | Task | 🤗 Hugging Face | <img src="assets/figures/modelscope.svg" alt="" width="16" height="16"> ModelScope |
