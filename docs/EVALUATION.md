@@ -77,18 +77,3 @@ For another task, replace all three `lift_can` occurrences and start the server 
 | `pull_out_key` | `insert_HDMI` |
 | `grasp_classify` | |
 | `put_bottle_in_shelf` | |
-
-Task settings: [`configs/tasks.json`](../configs/tasks.json).
-
-| Task | Execute steps | Step limit |
-| :--- | :---: | :---: |
-| `lift_can` | 16 | 500 |
-| `lift_bottle` | 40 | 500 |
-| `pull_out_key` | 16 | 300 |
-| `grasp_classify` | 16 | 300 |
-| `insert_hole` | 16 | 500 |
-| `insert_tube` | 16 | 300 |
-| `insert_HDMI` | 16 | 600 |
-| `put_bottle_in_shelf` | 16 | 600 |
-
-`execute_steps` controls how many actions are executed before requesting the next prediction; `step_limit` sets the episode's execution limit. These settings are supplied in the adapter's task YAML files.
