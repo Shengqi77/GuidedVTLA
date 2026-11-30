@@ -12,6 +12,10 @@
   <a href="https://huggingface.co/XSQ77/GuidedVTLA-UniVTAC-CKPT">&#128190; Checkpoints</a>
 </h3>
 
+<p align="center">
+  ⭐ If you find GuidedVTLA useful, please consider giving us a star!
+</p>
+
 <h3 align="center">
   <a href="#installation">Installation</a> &nbsp;·&nbsp;
   <a href="#data-preparation">Data Preparation</a> &nbsp;·&nbsp;
