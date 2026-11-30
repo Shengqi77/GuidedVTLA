@@ -153,6 +153,10 @@ Use the UniVTAC environment to run the Lift Can command in the [evaluation guide
 
 Built on [OpenPI](https://github.com/Physical-Intelligence/openpi). We thank the OpenPI and UniVTAC teams for their work.
 
+## 📧 Contact
+
+If you have any questions, please contact [xushengqi25@m.fudan.edu.cn](mailto:xushengqi25@m.fudan.edu.cn).
+
 ---
 
 Code is released under [Apache-2.0](LICENSE). Model weights, datasets, and simulator assets retain their respective licenses.
