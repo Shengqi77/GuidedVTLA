@@ -13,7 +13,7 @@
 </h3>
 
 <p align="center">
-  ⭐ If you find GuidedVTLA useful, please consider giving us a star!
+  Please kindly give us a star ⭐ if this project helps you.
 </p>
 
 <h3 align="center">
