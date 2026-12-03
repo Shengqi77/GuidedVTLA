@@ -35,6 +35,8 @@
 
 Both experts use the same tactile guidance: the slow expert uses it to route action generation, while the fast expert uses it to control the strength of low-frequency corrections during execution.
 
+<p align="center"><em>Please kindly give us a star ⭐ if this project helps you.</em></p>
+
 <a id="quick-start"></a>
 <a id="installation"></a>
 
@@ -161,4 +163,4 @@ If you have any questions, please contact [xushengqi25@m.fudan.edu.cn](mailto:xu
 
 Code is released under [Apache-2.0](LICENSE). Model weights, datasets, and simulator assets retain their respective licenses.
 
-<p align="center">Please kindly give us a star ⭐ if this project helps you.</p>
+
