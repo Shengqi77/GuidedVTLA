@@ -9,7 +9,7 @@
   &nbsp; · &nbsp;
   <a href="https://huggingface.co/datasets/XSQ77/GuidedVTLA-UniVTAC">&#128230; Training Data</a>
   &nbsp; · &nbsp;
-  <a href="https://huggingface.co/XSQ77/GuidedVTLA-UniVTAC-CKPT">&#128190; Checkpoints</a>
+  <a href="https://huggingface.co/XSQ77/GuidedVTLA-UniVTAC-CKPT">&#128190; UniVTAC Models</a>
 </h3>
 
 <h3 align="center">
