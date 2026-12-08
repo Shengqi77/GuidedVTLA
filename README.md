@@ -151,6 +151,17 @@ python scripts/install_univtac.py \
 
 Use the UniVTAC environment to run the Lift Can command in the [evaluation guide](docs/EVALUATION.md), which also lists all eight task names.
 
+## 📚 Citation
+
+```bibtex
+@article{xu2026guidedvtla,
+  title={GuidedVTLA: Where Proactive Tactile Guidance Meets Reactive Tactile Refinement},
+  author={Xu, Shengqi and Zhong, Guojin and Fan, Yutao and Lu, Tianyi and Zhu, Yuhan and Ling, Yutao and Du, Zhiying and Lu, Shunlin and Ye, Ziyi and Wu, Zuxuan and others},
+  journal={arXiv preprint arXiv:2612.05631},
+  year={2026}
+}
+```
+
 ## ❤️ Acknowledgements
 
 Built on [OpenPI](https://github.com/Physical-Intelligence/openpi). We thank the OpenPI and UniVTAC teams for their work.
