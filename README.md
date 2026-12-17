@@ -2,6 +2,8 @@
   <img src="assets/figures/title.svg?v=pastel" width="900" alt="GuidedVTLA: Where Proactive Tactile Guidance Meets Reactive Tactile Refinement">
 </h1>
 
+<h3 align="center">ICLR 2027</h3>
+
 <h3 align="center">
   <a href="https://shengqi77.github.io/GuidedVTLA-Web/assets/GuidedVTLA.pdf?v=bd3432e2ba28">&#128221; Paper</a>
   &nbsp; · &nbsp;
