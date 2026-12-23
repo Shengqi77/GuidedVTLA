@@ -160,6 +160,7 @@ def eval_policy(
                 succ_num += 1
             succ_status = 'success' if succ else 'failed'
             task.clean_cache(result=succ_status)
+            policy.finish_episode(task, seed, succ_status)
             log(f"[{test_num:<3d}] Seed {seed} {succ_status} after {eval_cost:.2f} s.\n"
                 f"steps: {task.step_count:<5d}, actions: {task.take_action_cnt:<5d}.\n"
                 f"Instruction: {task.instruction}\n"
@@ -245,9 +246,6 @@ def main():
     env_cfg.obs_data_type = task_config.get("observations", {})
     env_cfg.save_frequency = task_config.get("save_frequency", env_cfg.save_frequency)
     env_cfg.video_frequency = task_config.get("video_frequency", env_cfg.video_frequency)
-    # Action budget per episode. A failure always burns the whole budget -- the eval loop
-    # only breaks early on success -- so the limit is felt in the SUCCESS times, not in the
-    # failures: lift_can succeeded at 203/261/285 actions against a cap of 300.
     env_cfg.step_lim = task_config.get("step_lim", env_cfg.step_lim)
     env_cfg.random_texture = task_config.get("random_texture", False)
 

@@ -97,7 +97,7 @@ AD = 8
 ACTION_HORIZON = 50
 SCALAR_LEN = 2 * ACTION_HORIZON
 
-logger = logging.getLogger("serve_11_final_1_sim")
+logger = logging.getLogger("guidedvtla")
 
 
 def _resize(img: np.ndarray, hw: int) -> np.ndarray:
@@ -164,7 +164,7 @@ class WindowedSimPolicy:
             self._warned_no_tac = True
         return np.zeros((2,), np.float32)
 
-    def infer(self, obs: dict) -> dict:
+    def prepare(self, obs: dict) -> dict:
         if obs.get("reset"):
             self.reset()
 
@@ -231,7 +231,7 @@ class WindowedSimPolicy:
             data["proprio_hist"] = np.concatenate(hist, axis=-1).astype(np.float32)
         if obs.get("prompt") is not None:
             data["prompt"] = obs["prompt"]
-        return self._policy.infer(data)
+        return data
 
 
 def main():
@@ -286,11 +286,15 @@ def main():
     logger.info("tactile featuriser: K_TRANS=%s K_CUM=%s bias=%s",
                 MF.K_TRANS, MF.K_CUM, MF.BIAS_NPZ)
 
-    wrapped = WindowedSimPolicy(policy, st["q01"], st["q99"], use_hist=use_hist,
+    from slow_fast import ChunkSampler, SlowFastPolicy
+
+    windows = WindowedSimPolicy(policy, st["q01"], st["q99"], use_hist=use_hist,
                                 use_tac_rgb=use_tac_rgb, tactile=not a.no_tactile)
+    wrapped = SlowFastPolicy(a.task, windows.prepare, ChunkSampler(policy))
+    metadata = dict(policy.metadata, slow_fast_task=a.task)
     logger.info("serving on %s:%d", a.host, a.port)
     websocket_policy_server.WebsocketPolicyServer(
-        policy=wrapped, host=a.host, port=a.port, metadata=policy.metadata).serve_forever()
+        policy=wrapped, host=a.host, port=a.port, metadata=metadata).serve_forever()
 
 
 if __name__ == "__main__":

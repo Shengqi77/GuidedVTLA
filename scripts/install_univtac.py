@@ -18,13 +18,13 @@ def main():
         raise FileExistsError(f'{dest}: preserve or rename the existing client before installing')
     if not (a.univtac_root/'envs/_base_task.py').is_file():
         raise FileNotFoundError('Expected a UniVTAC checkout with envs/_base_task.py')
-    shutil.copytree(ROOT/'deployment/univtac', dest)
+    shutil.copytree(ROOT/'deployment/univtac', dest, ignore=shutil.ignore_patterns('__pycache__'))
     tasks = json.loads((ROOT/'configs/tasks.json').read_text())
     (dest/'calibration').mkdir()
     for task, meta in tasks.items():
         path = dest/f'{task}.yml'
         cfg = yaml.safe_load(path.read_text())
-        cfg.update(host=a.host, port=a.port)
+        cfg.update(host=a.host, port=a.port, execute_steps=meta['execute_steps'], fast_steps=meta['fast_steps'])
         if meta['bias_npz']:
             source = ROOT/meta['bias_npz']
             target = dest/'calibration'/source.name

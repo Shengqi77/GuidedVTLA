@@ -1,7 +1,10 @@
 """GuidedVTLA simulation implementation."""
 import collections
+import json
+import uuid
 
 import numpy as np
+import torch
 
 from .policy_client import Policy as _VisionPolicy, _to_numpy
 
@@ -34,6 +37,12 @@ class Policy(_VisionPolicy):
         # Training used cam_high + cam_left_wrist; serving with one camera flips an image mask.
         args.setdefault("send_wrist", True)
         super().__init__(args)
+        self.period = int(args["fast_steps"])
+        if self.execute_steps not in (16, 40) or self.period != 4:
+            raise ValueError("Expected 16/4 or 40/4")
+        if self.client.server_metadata.get("slow_fast_task") != self.task_name:
+            raise ValueError("Use the same GuidedVTLA release and task on both machines")
+
         if not self.send_wrist:
             raise ValueError("send_wrist must be true: these arms were trained on "
                              "cam_high + cam_left_wrist.")
@@ -43,6 +52,8 @@ class Policy(_VisionPolicy):
         self.n_hist = int(args.get("n_hist", 8))
         self.tac_hw = int(args.get("tac_hw", 128))
 
+        if not self.use_tactile or (self.n_tac, self.n_hist, self.tac_hw) != (5, 8, 128):
+            raise ValueError("Expected five 128px tactile frames and eight joint states")
         self._feat = None
         if self.use_tactile:
             # The featuriser sits next to this file; eval_policy runs from the repo root, so
@@ -67,9 +78,9 @@ class Policy(_VisionPolicy):
                                  "were converted, and guessing it produces a policy that runs "
                                  "normally against the wrong zero.")
             self._feat = MF.MarkerScalarFeaturizer(bias_npz=None if anchor_free else bias, k_trans=float(args["k_trans"]), k_cum=float(args["k_cum"]))
-            print("11_final_1 client: tactile reference = %s"
+            print("GuidedVTLA: tactile reference = %s"
                   % ("anchor-free (cur - cur[0])" if anchor_free else bias))
-            print(f"11_final_1 client: featuriser bias={bias} "
+            print(f"GuidedVTLA: featuriser bias={bias} "
                   f"K_TRANS={self._feat.k_trans} K_CUM={self._feat.k_cum}")
 
         self._tac_l = collections.deque(maxlen=self.n_tac)
@@ -79,8 +90,8 @@ class Policy(_VisionPolicy):
         self._pending_reset = True          # -> tell the server
         self._need_feat_reset = True        # -> reset the featuriser, once, before its first step
         self._logged = False
-        print(f"11_final_1 client: use_tactile={self.use_tactile} "
-              f"execute_steps={self.execute_steps} n_tac={self.n_tac} n_hist={self.n_hist} "
+        print(f"GuidedVTLA: use_tactile={self.use_tactile} "
+              f"execute_steps={self.execute_steps} fast_steps={self.period} n_tac={self.n_tac} n_hist={self.n_hist} "
               f"tac_hw={self.tac_hw} prompt={self.prompt!r} -> {self.host}:{self.port}")
 
 
@@ -122,7 +133,7 @@ class Policy(_VisionPolicy):
 
         if not self._logged:
             self._logged = True
-            print(f"11_final_1 client: markers left={markers['left'].shape} "
+            print(f"GuidedVTLA: markers left={markers['left'].shape} "
                   f"gel={self._tac_l[-1].shape} scalars={self._scalars} "
                   f"(gel is rgb_marker, RGB, {self.tac_hw}px INTER_AREA)")
 
@@ -142,12 +153,11 @@ class Policy(_VisionPolicy):
             self._pending_reset = False
         return ex
 
-    def eval(self, task, observation):
-        self._push(observation)                   # EVERY sim step, request or not
-        return super().eval(task, observation)
-
     def reset(self):
         super().reset()
+        self.session = uuid.uuid4().hex
+        self.step = 0
+        self.plans = self.updates = 0
         self._tac_l.clear()
         self._tac_r.clear()
         self._hist.clear()
@@ -155,3 +165,43 @@ class Policy(_VisionPolicy):
         self._pending_reset = True
         self._need_feat_reset = True
         self._logged = False
+
+    def eval(self, task, observation):
+        k = self.step
+        if task.take_action_cnt != k:
+            raise RuntimeError("Simulator and policy action counters disagree")
+        if k == 0:
+            self.initial_steps = int(task.step_count)
+            self.initial_plan_ok = bool(task.plan_success)
+        self._push(observation)
+        cursor = k % self.execute_steps
+        if k % self.period == 0:
+            request = self.encode_obs(observation)
+            if cursor:
+                del request["images"]
+            request["schedule"] = [
+                self.session, self.task_name, int(task.cfg.seed), k, self.execute_steps, self.period
+            ]
+            reply = self.client.infer(request)
+            if (reply["session"], reply["step"], reply["replan"]) != (self.session, k, cursor == 0):
+                raise RuntimeError("Mismatched policy response")
+            self._cached_actions = np.asarray(reply["actions"], dtype=np.float32)
+            if self._cached_actions.shape != (50, 8) or not np.isfinite(self._cached_actions).all():
+                raise ValueError("Invalid action chunk")
+            self.plans += int(cursor == 0)
+            self.updates += 1
+
+        action = torch.as_tensor(self._cached_actions[cursor].copy(), device=task.device, dtype=torch.float32)
+        task.take_action(action, action_type="qpos", force=self.force)
+        self.step += 1
+
+    def finish_episode(self, task, seed, result):
+        advanced = int(task.step_count) - self.initial_steps
+        row = dict(task=self.task_name, seed=seed, result=result, slow_steps=self.execute_steps,
+                   fast_steps=self.period, actions=self.step, slow_calls=self.plans, fast_calls=self.updates,
+                   initial_plan_ok=self.initial_plan_ok, physics_steps=advanced,
+                   needs_review=not self.initial_plan_ok or advanced <= 0)
+        with (task.save_root / "episodes.jsonl").open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps(row) + "\n")
+        if row["needs_review"]:
+            print(f"Check initialization and video for seed {seed}", flush=True)

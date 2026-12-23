@@ -6,7 +6,8 @@
     "bias_npz": null,
     "anchor_free": true,
     "execute_steps": 16,
-    "step_limit": 300
+    "step_limit": 300,
+    "fast_steps": 4
   },
   "insert_HDMI": {
     "prompt": "Insert the HDMI plug into the port",
@@ -15,7 +16,8 @@
     "bias_npz": null,
     "anchor_free": true,
     "execute_steps": 16,
-    "step_limit": 600
+    "step_limit": 600,
+    "fast_steps": 4
   },
   "insert_hole": {
     "prompt": "Insert the peg into the hole",
@@ -24,7 +26,8 @@
     "bias_npz": "assets/calibration/marker_bias_lift_can_sim.npz",
     "anchor_free": false,
     "execute_steps": 16,
-    "step_limit": 500
+    "step_limit": 500,
+    "fast_steps": 4
   },
   "insert_tube": {
     "prompt": "Insert the tube into the holder",
@@ -32,8 +35,9 @@
     "K_CUM": 0.624,
     "bias_npz": "assets/calibration/marker_bias_lift_can_sim.npz",
     "anchor_free": false,
-    "execute_steps": 16,
-    "step_limit": 300
+    "execute_steps": 40,
+    "step_limit": 300,
+    "fast_steps": 4
   },
   "lift_bottle": {
     "prompt": "Lift the bottle",
@@ -42,7 +46,8 @@
     "bias_npz": "assets/calibration/marker_bias_lift_bottle_sim.npz",
     "anchor_free": false,
     "execute_steps": 40,
-    "step_limit": 500
+    "step_limit": 500,
+    "fast_steps": 4
   },
   "lift_can": {
     "prompt": "Lift the can",
@@ -50,8 +55,9 @@
     "K_CUM": 0.1452,
     "bias_npz": "assets/calibration/marker_bias_lift_can_sim.npz",
     "anchor_free": false,
-    "execute_steps": 16,
-    "step_limit": 500
+    "execute_steps": 40,
+    "step_limit": 500,
+    "fast_steps": 4
   },
   "pull_out_key": {
     "prompt": "Pull out the key",
@@ -59,8 +65,9 @@
     "K_CUM": 0.3157,
     "bias_npz": null,
     "anchor_free": true,
-    "execute_steps": 16,
-    "step_limit": 300
+    "execute_steps": 40,
+    "step_limit": 300,
+    "fast_steps": 4
   },
   "put_bottle_in_shelf": {
     "prompt": "Put the bottle in the shelf",
@@ -68,7 +75,8 @@
     "K_CUM": 0.3667,
     "bias_npz": "assets/calibration/marker_bias_put_bottle_in_shelf_sim.npz",
     "anchor_free": false,
-    "execute_steps": 16,
-    "step_limit": 600
+    "execute_steps": 40,
+    "step_limit": 600,
+    "fast_steps": 4
   }
 }

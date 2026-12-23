@@ -5,8 +5,8 @@ instuction_file: null
 host: 127.0.0.1
 port: 9160
 prompt: Lift the can
-chunk_offset: 1
-execute_steps: 16
+execute_steps: 40
+fast_steps: 4
 send_wrist: true
 use_tactile: true
 n_tac: 5

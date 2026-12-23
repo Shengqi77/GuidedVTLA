@@ -155,13 +155,11 @@ class Policy(BasePolicy):
         self.host = args.get("host", "127.0.0.1")
         self.port = int(args.get("port", 8000))
         self.prompt = args.get("prompt", DEFAULT_PROMPT)
-        self.execute_steps = int(args.get("execute_steps", 10))
+        self.execute_steps = int(args["execute_steps"])
         self.send_wrist = bool(args.get("send_wrist", False))
         self.force = bool(args.get("force", True))
         self.save_debug_every = int(args.get("save_debug_every", 0))
-        self._request_count = 0
         self._cached_actions = None
-        self._cached_pos = 0
 
         with open(Path(__file__).parent.parent / "task_settings.json", "r") as f:
             task_settings = json.load(f)
@@ -198,43 +196,8 @@ class Policy(BasePolicy):
             "prompt": self.prompt,
         }
 
-    def _need_new_chunk(self) -> bool:
-        if self._cached_actions is None:
-            return True
-        max_steps = min(self.execute_steps, len(self._cached_actions))
-        return self._cached_pos >= max_steps
-
-    def _request_chunk(self, observation) -> None:
-        obs = self.encode_obs(observation)
-        result = self.client.infer(obs)
-        actions = np.asarray(result["actions"], dtype=np.float32)
-        if actions.ndim != 2 or actions.shape[1] != 8:
-            raise ValueError(f"Expected OpenPI actions shape (N, 8), got {actions.shape}")
-        self._cached_actions = actions
-        self._cached_pos = 0
-        self._request_count += 1
-
-        timing = result.get("server_timing", {})
-        policy_timing = result.get("policy_timing", {})
-        print(
-            f"OpenPI chunk {self._request_count}: actions={actions.shape}, "
-            f"server={timing}, policy={policy_timing}"
-        )
-
-    def eval(self, task, observation):
-        if self._need_new_chunk():
-            self._request_chunk(observation)
-
-        action = np.array(self._cached_actions[self._cached_pos], dtype=np.float32, copy=True)
-        self._cached_pos += 1
-
-        action_tensor = torch.as_tensor(action, dtype=torch.float32, device=task.device)
-        task.take_action(action_tensor, action_type="qpos", force=self.force)
-
     def reset(self):
         self._cached_actions = None
-        self._cached_pos = 0
-        self._request_count = 0
         if hasattr(self.client, "reset"):
             self.client.reset()
 
