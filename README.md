@@ -151,7 +151,7 @@ python scripts/install_univtac.py \
 
 ### Step IV · Run the simulator
 
-Use the UniVTAC environment to run the Lift Can command in the [evaluation guide](docs/EVALUATION.md), which also lists all eight task names.
+See the [UniVTAC evaluation guide](docs/EVALUATION.md#step-iv--run-evaluation) for the Lift Can example and all eight supported tasks.
 
 ## 📚 Citation
 

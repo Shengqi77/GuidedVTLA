@@ -57,14 +57,21 @@ In a separate terminal, activate the UniVTAC environment:
 conda activate UniVTAC
 pip install -e /path/to/GuidedVTLA/packages/openpi-client
 cd /path/to/UniVTAC
+```
+
+Run Lift Can with the default settings.
+
+```bash
 python policy/guidedvtla/eval_controls.py \
   lift_can \
   policy/guidedvtla/task_config_lift_can.yml \
   policy/guidedvtla/lift_can.yml \
-  --start_seed 1000000 --max_seed 1000049 --total_num 50 --headless
+  --headless
 ```
 
-For a one-episode setup check, use `--start_seed 1000000 --max_seed 1000000 --total_num 1`. The first policy request may take longer while the model compiles.
+Use `--total_num` to set the episode count and `--start_seed` to choose the first seed. For a quick setup check, append `--total_num 1`. The first request may take longer while the model compiles.
+
+If you set an inclusive upper bound with `--max_seed`, check the completed episode count in `Final Result` in case the simulator skipped any seeds.
 
 For another task, replace all three `lift_can` occurrences and start the server with the matching task and checkpoint. Keep the supplied task configurations for evaluation.
 
