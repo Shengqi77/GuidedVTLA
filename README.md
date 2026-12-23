@@ -2,8 +2,6 @@
   <img src="assets/figures/title.svg?v=pastel" width="900" alt="GuidedVTLA: Where Proactive Tactile Guidance Meets Reactive Tactile Refinement">
 </h1>
 
-<h3 align="center">ICLR 2027</h3>
-
 <h3 align="center">
   <a href="https://shengqi77.github.io/GuidedVTLA-Web/assets/GuidedVTLA.pdf?v=bd3432e2ba28">&#128221; Paper</a>
   &nbsp; · &nbsp;
@@ -36,8 +34,6 @@
 </p>
 
 Both experts use the same tactile guidance: the slow expert uses it to route action generation, while the fast expert uses it to control the strength of low-frequency corrections during execution.
-
-<p align="center"><em>Please kindly give us a star ⭐ if this project helps you.</em></p>
 
 <a id="quick-start"></a>
 <a id="installation"></a>
